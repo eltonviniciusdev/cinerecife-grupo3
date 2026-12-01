@@ -1,0 +1,148 @@
+PRECO_INTEIRA = 28.00          # valor da sua variante
+CAPACIDADE = 45                # valor da sua variante
+CLASSIFICACOES_VALIDAS = (0, 10, 12, 14, 16, 18)   # 0 = Livre
+
+Dia_Promocional = "quarta-feira"  
+Desconto_Promocional = 0.5         
+
+filmes = [
+    {"codigo": 101, "titulo": "Maré Alta no Capibaribe", "genero": "Drama",
+     "classificacao": 12, "duracao": 110, "sessoes": ("14:00", "19:00"),
+     "ocupados": {"14:00": set(), "19:00": set()}},
+    {"codigo": 102, "titulo": "Robôs do Sertão", "genero": "Ficção científica",
+     "classificacao": 10, "duracao": 95, "sessoes": ("15:30", "18:00", "20:30"),
+     "ocupados": {"15:30": set(), "18:00": set(), "20:30": set()}},
+    {"codigo": 103, "titulo": "O Segredo do Casarão", "genero": "Terror",
+     "classificacao": 16, "duracao": 102, "sessoes": ("21:00",),
+     "ocupados": {"21:00": set()}},
+    {"codigo": 104, "titulo": "Frevo no Pé", "genero": "Comédia",
+     "classificacao": 0, "duracao": 88, "sessoes": ("13:00", "16:00"),
+     "ocupados": {"13:00": set(), "16:00": set()}},
+    {"codigo": 105, "titulo": "A Lenda do Cangaço", "genero": "Aventura",
+     "classificacao": 14, "duracao": 120, "sessoes": ("17:00", "20:00"),
+     "ocupados": {"17:00": set(), "20:00": set()}},
+]
+
+vendas = []   # cada venda será um dictionary
+produtos = {
+    "pipoca": {"nome": "Pipoca média", "preco": 18.00, "estoque": 30},
+    "refri": {"nome": "Refrigerante 500 ml", "preco": 9.00, "estoque": 40},
+    "agua": {"nome": "Água 500 ml", "preco": 5.00, "estoque": 25},
+    "chocolate": {"nome": "Chocolate", "preco": 7.50, "estoque": 20},
+}
+
+vendas_bomboniere = []   # cada venda será um dictionary
+
+
+# Responsável: Elton Vinicius De Santana Santos
+
+def ler_inteiro(mensagem, minimo, maximo):
+    while True:
+        valor = input(mensagem).strip()
+        if valor.isdigit():
+            valor = int(valor)
+            if minimo <= valor <= maximo:
+                return valor
+        print(f"Valor inválido. Digite um número entre {minimo} e {maximo}.")
+
+def buscar_filme(filmes, codigo):
+    for filme in filmes:
+        if filme["codigo"] == codigo:
+            return filme
+    return None
+
+def exibir_menu():
+    print("\n===== CINERECIFE =====")
+    print("1 - Listar filmes em cartaz")
+    print("2 - Cadastrar filme")
+    print("3 - Remover filme")
+    print("4 - Buscar filmes por gênero")
+    print("5 - Vender ingresso")
+    print("6 - Cancelar venda")
+    print("7 - Relatório da bilheteria")
+    print("8 - Bomboniere (só grupos de 4 ou 5 integrantes)")
+    print("0 - Sair")
+
+print("=========================================")
+print("       CINERECIFE · Grupo 3 · Variante 4-5")
+print("=========================================")
+print("Elton Vinicius De Santana Santos........ Matrícula  254878")
+print("Arthur Severino Antonio Dos Santos ......... Matrícula 255131")
+print("Vitor Dourado Oliveira de Santana ......... Matrícula  256571")
+print("Guilherme Rodrigues Haver ....... Matrícula 259256")
+print("=========================================")
+
+def exibir_resumo(vendas):
+    if not vendas:
+        print("Nenhuma venda realizada.")
+        return
+
+    print("=====\nResumo das vendas =====")
+    for venda in vendas:
+        print(f"Filme: {venda['filme']}, Sessão: {venda['sessao']}, "
+              f"Total arrecadado: R${venda['valor_total']:.2f}")
+    print("Obrigado por usar o CineRecife! Até logo.")
+
+def remover_filme(filmes, vendas):
+    for listar in filmes:
+        print(f"Filme: {listar['titulo']}, Código: {listar['codigo']}")
+
+    codigo = ler_inteiro("\nDigite o código do filme a ser removido: ", 100, 999)
+    filme = buscar_filme(filmes, codigo)
+
+    if filme:
+        vendas_filme = [venda for venda in vendas if venda['filme'] == filme['titulo']]
+        if vendas_filme:
+            print("Não é possível remover o filme. Existem vendas registradas para este filme.")
+            return
+        filmes.remove(filme)
+        print(f"Filme '{filme['titulo']}' removido com sucesso.")
+    else:
+        print("Filme não encontrado.")
+
+
+
+# Menu principal, ative as funções quando necessario, depois pode deixar ativado.
+
+
+# Menu principal
+
+while True:
+    exibir_menu()
+    opcao = ler_inteiro("Escolha uma opção: ", 0, 8)
+
+    if opcao == 1:
+        # listar_filmes_em_cartaz(filmes)
+        pass
+
+    elif opcao == 2:
+        # cadastrar_filme(filmes)
+        pass
+
+    elif opcao == 3:
+        remover_filme(filmes, vendas)
+
+    elif opcao == 4:
+        # buscar_filmes_por_genero(filmes)
+        pass
+
+    elif opcao == 5:
+        # vender_ingresso(filmes, vendas, promocional)
+        pass
+
+    elif opcao == 6:
+        # cancelar_venda(vendas)
+        pass
+
+    elif opcao == 7:
+        # relatorio_bilheteria(vendas)
+        pass
+
+    elif opcao == 8:
+        # bomboniere(produtos, vendas_bomboniere)
+        pass
+
+    elif opcao == 0:
+        exibir_resumo(vendas)
+        print("Saindo...")
+        break
