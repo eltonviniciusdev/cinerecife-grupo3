@@ -283,10 +283,7 @@ def calcular_total_bomboniere(produtos, carrinho):
     for codigo in carrinho:
         total += produtos[codigo]["preco"]
 
-    itens = set(carrinho)
-    if "pipoca" in itens and "refri" in itens:
-        total = total * 0.90
-
+    total = aplicar_combo(carrinho, total)
     return round(total, 2)
 
 
@@ -333,6 +330,19 @@ def vender_bomboniere(produtos, vendas_bomboniere):
     for codigo in carrinho:
         print(produtos[codigo]["nome"])
     print(f"Total pago: R$ {total:.2f}")
+
+
+# Responsável: Arthur Severino Antonio Dos Santos
+
+def aplicar_combo(carrinho, total):
+    itens = set(carrinho)
+    if "pipoca" in itens and "refri" in itens:
+        return round(float(total * 0.90), 2)
+    return float(total)
+
+
+def simular_reajuste(vendas):
+    return list(map(lambda v: round(v["valor_total"] * 1.10, 2), vendas))
 
 
 # Menu principal, ative as funções quando necessario, depois pode deixar ativado.
