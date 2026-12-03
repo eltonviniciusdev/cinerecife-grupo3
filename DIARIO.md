@@ -23,3 +23,7 @@ Próximo passo: Testar a opção 5 com o grupo e conferir se o preço do ingress
 - Erro ou dificuldade: O cadastrar_filme e o cancelar_venda fizeram eu quebrar um pouco a cabeça pra fazer funcionar pois sempre tinha algum erro de sintaxe ou logica.
 - Como resolvi: Revisei todas as funções envolvidas e analisei os arquivos das aulas anteriores e consegui fazer funcionar corretamente com suas devidas sintaxes.
 - Próximo passo: O meu colega Guilherme preenchera suas funções gerar_relatorio() e vender_bomboniere() dele em cima da base, e juntamos tudo para o 2º envio.
+
+## 03/12 - Guilherme Haver
+
+- Usei a IA pra fazer parte da minha função, por não saber oq fazer e por deixar pra fazer em cima da hora
