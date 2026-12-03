@@ -9,13 +9,13 @@
 
 ## 02/12 — 2h — Vitor Dourado
 
-O que fizemos: Fiquei com a parte da venda de ingressos. Minha parte envolve conferir a idade do cliente, escolher o assento e calcular o valor da entrada.
+- O que fizemos: Fiquei com a parte da venda de ingressos. Minha parte envolve conferir a idade do cliente, escolher o assento e calcular o valor da entrada.
 
-Erro ou dificuldade: Achei difícil acompanhar todas as etapas da venda.
+- Erro ou dificuldade: Achei difícil acompanhar todas as etapas da venda.
 
-Como resolvi: Acompanhei uma venda por vez, da escolha do filme até o comprovante.
+- Como resolvi: Acompanhei uma venda por vez, da escolha do filme até o comprovante.
 
-Próximo passo: Testar a opção 5 com o grupo e conferir se o preço do ingresso está certo.
+- Próximo passo: Testar a opção 5 com o grupo e conferir se o preço do ingresso está certo.
 
 ## 02/12 — 2h — Arthur Santos
 
@@ -30,10 +30,10 @@ Próximo passo: Testar a opção 5 com o grupo e conferir se o preço do ingress
 
 ## 03/12 — 2h — Vitor Dourado
 
-O que fizemos: Fiquei com a parte da bomboniere. O cliente escolhe os lanches, vê o total e confirma a compra.
+- O que fizemos: Fiquei com a parte da bomboniere. O cliente escolhe os lanches, vê o total e confirma a compra.
 
-Erro ou dificuldade: Minha dúvida foi como controlar o estoque quando o cliente escolhe o mesmo produto mais de uma vez.
+- Erro ou dificuldade: Minha dúvida foi como controlar o estoque quando o cliente escolhe o mesmo produto mais de uma vez.
 
-Como resolvi: Antes de adicionar outra unidade, o programa conta quantas já estão no carrinho. O estoque só diminui quando o cliente confirma a compra.
+- Como resolvi: Antes de adicionar outra unidade, o programa conta quantas já estão no carrinho. O estoque só diminui quando o cliente confirma a compra.
 
-Próximo passo: Testar a opção 8 com o grupo e conferir se uma pipoca e um refrigerante ficam por R$ 24,30 com o desconto.
+- Próximo passo: Testar a opção 8 com o grupo e conferir se uma pipoca e um refrigerante ficam por R$ 24,30 com o desconto.
