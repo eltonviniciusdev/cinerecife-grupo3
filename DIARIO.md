@@ -7,6 +7,16 @@
 - Como resolvi:  revisei tanto o menu quanto a função ler_inteiro() e consegui fazer aparecer corretamente.
 - Próximo passo: os colegas preenchem as funções deles em cima da base, e juntamos tudo para o 2º envio.
 
+## 02/12 — 2h — Vitor Dourado
+
+O que fizemos: Fiquei com a parte da venda de ingressos. Minha parte envolve conferir a idade do cliente, escolher o assento e calcular o valor da entrada.
+
+Erro ou dificuldade: Achei difícil acompanhar todas as etapas da venda.
+
+Como resolvi: Acompanhei uma venda por vez, da escolha do filme até o comprovante.
+
+Próximo passo: Testar a opção 5 com o grupo e conferir se o preço do ingresso está certo.
+
 ## 02/12 — 2h — Arthur Santos
 
 - O que fizemos: Implementei e corrigi a função cadastrar_filme, incluindo verificação de código duplicado, validação de classificação indicativa, cadastro de múltiplas sessões em tupla e inicialização do dicionário ocupados com conjuntos (set()) vazios, desenvolvi a função buscar_filmes_por_genero com validação de campo vazio e filtro que ignora letras maiúsculas e minúsculas, construí a função cancelar_venda compatível com as chaves de vender_ingresso, exibindo as vendas numeradas, liberando o assento no set do filme com .discard() e removendo o registro da lista com .pop().
