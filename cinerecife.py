@@ -100,52 +100,7 @@ def remover_filme(filmes, vendas):
     else:
         print("Filme não encontrado.")
 
-
-
-# Menu principal, ative as funções quando necessario, depois pode deixar ativado.
-
-
-# Menu principal
-
-while True:
-    exibir_menu()
-    opcao = ler_inteiro("Escolha uma opção: ", 0, 8)
-
-    if opcao == 1:
-        # listar_filmes_em_cartaz(filmes)
-        pass
-
-    elif opcao == 2:
-        # cadastrar_filme(filmes)
-        pass
-
-    elif opcao == 3:
-        remover_filme(filmes, vendas)
-
-    elif opcao == 4:
-        # buscar_filmes_por_genero(filmes)
-        pass
-
-    elif opcao == 5:
-        # vender_ingresso(filmes, vendas, promocional)
-        pass
-
-    elif opcao == 6:
-        # cancelar_venda(vendas)
-        pass
-
-    elif opcao == 7:
-        # relatorio_bilheteria(vendas)
-        pass
-
-    elif opcao == 8:
-        # bomboniere(produtos, vendas_bomboniere)
-        pass
-
-    elif opcao == 0:
-        exibir_resumo(vendas)
-        print("Saindo...")
-        break
+# Responsável: Vitor Dourado Oliveira de Santana
 
 def validar_idade(idade, classificacao):
     return idade >= classificacao
@@ -229,3 +184,131 @@ def vender_ingresso(filmes, vendas, promocional):
     print("Assento:", assento)
     print("Ingresso:", tipo)
     print(f"Total: R$ {valor:.2f}")
+
+
+# Responsável: Arthur Severino Antonio Dos Santos
+
+def listar_filmes_em_cartaz(filmes):
+    if not filmes:
+        print(f"Não há Filmes Cadastrados")
+        return
+    for filme in filmes:
+        print(f"Código: {filme['codigo']} | Titulo: {filme['titulo']} | Genero: {filme['genero']} | Classificação: {filme['classificacao']} | duração: {filme['duracao']} | Sessões: {filme['sessoes']} | Ocupados: {filme['ocupados']}")
+
+def cadastrar_filme(filmes):
+    codigo = ler_inteiro("Código: ", 100,999)
+    encontrado = buscar_filme(filmes, codigo)
+    if encontrado is not None:
+        print("Esse codigo já está cadastrado!")
+        return
+    titulo = input("digite o titulo do filme: ").strip()
+    while not titulo:
+        titulo = input("digite o titulo do filme: ").strip()
+    genero = input("digite o genero do filme: ").strip()
+    while not genero:
+        genero = input("digite o genero do filme: ").strip()
+    classificacao = ler_inteiro("Classifição: ", 0,18)
+    while classificacao not in CLASSIFICACOES_VALIDAS:
+        print("Opção inválida! as idades aceitas são: ", CLASSIFICACOES_VALIDAS)
+        classificacao = ler_inteiro("Classifição: ", 0,18)
+    duracao = ler_inteiro("Duração: ", 30, 400)
+    qtd = ler_inteiro("Quantas sessões deseja cadastrar? ", 1, 5)
+    lista_sessoes = []
+
+    for i in range(qtd):
+         print(f"--- Horário {i + 1} ---")
+         hora = ler_inteiro("Hora (0 a 23): ", 0, 23)
+         minuto = ler_inteiro("Minuto (0 a 59): ", 0, 59)
+         sessoes = f"{hora:02d}:{minuto:02d}"
+         lista_sessoes.append(sessoes)
+    sessoes_tupla = tuple(lista_sessoes)
+    ocupados = {}
+    for s in sessoes_tupla:
+        ocupados[s] = set()
+    novo_filme = {
+        "codigo": codigo,
+        "titulo": titulo,
+        "genero": genero,
+        "classificacao": classificacao,
+        "duracao": duracao,
+        "sessoes": sessoes_tupla,
+        "ocupados": ocupados
+    }
+    filmes.append(novo_filme)
+    print("Cadastro realizado com sucesso!")
+
+def buscar_filmes_por_genero(filmes):
+    if not filmes:
+        print("Nenhum Filme Cadastrado.")
+        return
+    genero_buscado = input("digite o genero: ").strip()
+    while not genero_buscado:
+        genero_buscado = input("Opção inválida! Digite o genero: ").strip()
+    encontrou = False
+    for filme in filmes:
+        if filme['genero'].lower() == genero_buscado.lower():
+            print(f"Código: {filme['codigo']} | Titulo: {filme['titulo']}")
+            encontrou = True
+    if not encontrou:
+        print("Nenhum filme encontrado para esse género.")
+
+def cancelar_venda(filmes, vendas):
+    if not vendas:
+        print("Não há vendas para cancelar.")
+        return
+    for i, v in enumerate(vendas, start=1):
+        print(f"{i} - filme: {v['filme']} | sessao: {v['sessao']} | assento: {v['assento']}")
+    escolha = ler_inteiro("Digite o número de vendas para cancelar: ", 1, len(vendas))
+    venda = vendas[escolha - 1]
+
+    filme = buscar_filme(filmes, venda['codigo'])
+    if filme is not None:
+        sessao = venda['sessao']
+        if sessao in filme['ocupados']:
+            filme['ocupados'][sessao].discard(venda['assento'])
+    vendas.pop(escolha - 1)
+    print("Venda cancelada e assento liberado!")
+
+
+# Menu principal, ative as funções quando necessario, depois pode deixar ativado.
+
+
+# Menu principal
+
+while True:
+    exibir_menu()
+    opcao = ler_inteiro("Escolha uma opção: ", 0, 8)
+
+    if opcao == 1:
+        listar_filmes_em_cartaz(filmes)
+        
+    elif opcao == 2:
+        cadastrar_filme(filmes)
+        
+    elif opcao == 3:
+        remover_filme(filmes, vendas)
+
+    elif opcao == 4:
+        buscar_filmes_por_genero(filmes)
+        
+    elif opcao == 5:
+        resp = input("Hoje é dia promocional? (S/N): ").strip().upper()
+        promocional = (resp == "S")
+        vender_ingresso(filmes, vendas, promocional)
+
+    elif opcao == 6:
+        cancelar_venda(filmes, vendas)
+        
+
+    elif opcao == 7:
+        # relatorio_bilheteria(vendas)
+        pass
+
+    elif opcao == 8:
+        # bomboniere(produtos, vendas_bomboniere)
+        pass
+
+    elif opcao == 0:
+        exibir_resumo(vendas)
+        print("Saindo...")
+        break

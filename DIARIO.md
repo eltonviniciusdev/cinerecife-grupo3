@@ -6,3 +6,10 @@
 - Erro ou dificuldade: o menu e a mensagem inicial  junto com a função "ler_inteiro()" não queriam aparecer quando eu rodava o programa.
 - Como resolvi:  revisei tanto o menu quanto a função ler_inteiro() e consegui fazer aparecer corretamente.
 - Próximo passo: os colegas preenchem as funções deles em cima da base, e juntamos tudo para o 2º envio.
+
+## 02/12 — 2h — Arthur Santos
+
+- O que fizemos: Implementei e corrigi a função cadastrar_filme, incluindo verificação de código duplicado, validação de classificação indicativa, cadastro de múltiplas sessões em tupla e inicialização do dicionário ocupados com conjuntos (set()) vazios, desenvolvi a função buscar_filmes_por_genero com validação de campo vazio e filtro que ignora letras maiúsculas e minúsculas, construí a função cancelar_venda compatível com as chaves de vender_ingresso, exibindo as vendas numeradas, liberando o assento no set do filme com .discard() e removendo o registro da lista com .pop().
+- Erro ou dificuldade: O cadastrar_filme e o cancelar_venda fizeram eu quebrar um pouco a cabeça pra fazer funcionar pois sempre tinha algum erro de sintaxe ou logica.
+- Como resolvi: Revisei todas as funções envolvidas e analisei os arquivos das aulas anteriores e consegui fazer funcionar corretamente com suas devidas sintaxes.
+- Próximo passo: O meu colega Guilherme preenchera suas funções gerar_relatorio() e vender_bomboniere() dele em cima da base, e juntamos tudo para o 2º envio.
