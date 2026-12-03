@@ -268,6 +268,71 @@ def cancelar_venda(filmes, vendas):
             filme['ocupados'][sessao].discard(venda['assento'])
     vendas.pop(escolha - 1)
     print("Venda cancelada e assento liberado!")
+    
+# Responsável: Vitor Dourado Oliveira de Santana
+
+def mostrar_produtos(produtos):
+    for codigo in produtos:
+        preco = produtos[codigo]["preco"]
+        estoque = produtos[codigo]["estoque"]
+        print(f"{codigo} - R$ {preco:.2f} - Estoque: {estoque}")
+
+
+def calcular_total_bomboniere(produtos, carrinho):
+    total = 0
+    for codigo in carrinho:
+        total += produtos[codigo]["preco"]
+
+    itens = set(carrinho)
+    if "pipoca" in itens and "refri" in itens:
+        total = total * 0.90
+
+    return round(total, 2)
+
+
+def vender_bomboniere(produtos, vendas_bomboniere):
+    carrinho = []
+    mostrar_produtos(produtos)
+
+    while True:
+        codigo = input("Digite um produto ou 0 para finalizar: ").strip().lower()
+
+        if codigo == "0":
+            break
+
+        if codigo not in produtos:
+            print("Produto não encontrado.")
+        elif carrinho.count(codigo) >= produtos[codigo]["estoque"]:
+            print("Não há mais unidades disponíveis.")
+        else:
+            carrinho.append(codigo)
+            print("Adicionado:", codigo)
+
+    if not carrinho:
+        print("Carrinho vazio.")
+        return
+
+    total = calcular_total_bomboniere(produtos, carrinho)
+    print("Carrinho:", carrinho)
+    print(f"Total: R$ {total:.2f}")
+
+    confirmar = input("Confirmar compra? S/N: ").strip().upper()
+    while confirmar not in ("S", "N"):
+        confirmar = input("Digite S ou N: ").strip().upper()
+
+    if confirmar == "N":
+        print("Compra cancelada.")
+        return
+
+    for codigo in carrinho:
+        produtos[codigo]["estoque"] -= 1
+
+    vendas_bomboniere.append({"itens": carrinho, "valor_total": total})
+
+    print("Comprovante da bomboniere")
+    for codigo in carrinho:
+        print(produtos[codigo]["nome"])
+    print(f"Total pago: R$ {total:.2f}")
 
 
 # Menu principal, ative as funções quando necessario, depois pode deixar ativado.
@@ -305,8 +370,7 @@ while True:
         pass
 
     elif opcao == 8:
-        # bomboniere(produtos, vendas_bomboniere)
-        pass
+        vender_bomboniere(produtos, vendas_bomboniere)
 
     elif opcao == 0:
         exibir_resumo(vendas)
