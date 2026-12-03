@@ -37,3 +37,11 @@
 - Como resolvi: Antes de adicionar outra unidade, o programa conta quantas já estão no carrinho. O estoque só diminui quando o cliente confirma a compra.
 
 - Próximo passo: Testar a opção 8 com o grupo e conferir se uma pipoca e um refrigerante ficam por R$ 24,30 com o desconto.
+
+## 03/12 — 2h — Arthur Santos
+
+- O que fizemos: Fiz aplicar_combo(carrinho, total) (com set para aplicar 10% de desconto quando há pipoca e refri) e simular_reajuste(vendas) (com map e lambda para simular 10% de aumento sobre valor_total), integrando aplicar_combo dentro de calcular_total_bomboniere.
+- Erro ou dificuldade: O problema que tive era que a regra do combo já estava escrita diretamente em calcular_total_bomboniere e, ao extrair para a nova função, ficaram linhas antigas usando a variável itens (que não existe mais), gerando aviso de erro e duplicação da lógica.
+- Como resolvi: Eu atualizei o código com git pull para confirmar o formato da lista carrinho, removi as linhas antigas em calcular_total_bomboniere deixando apenas a chamada aplicar_combo(carrinho, total) e verifiquei o arquivo sem avisos antes de enviar ao GitHub.
+- Próximo passo: o grupo conferir certinho e entregar para o 2º envio.
+
