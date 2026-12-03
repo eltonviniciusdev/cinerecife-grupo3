@@ -146,3 +146,86 @@ while True:
         exibir_resumo(vendas)
         print("Saindo...")
         break
+
+def validar_idade(idade, classificacao):
+    return idade >= classificacao
+
+
+def calcular_preco(tipo="inteira", promocional=False):
+    preco = PRECO_INTEIRA
+    if tipo == "meia":
+        preco = preco / 2
+    if promocional:
+        preco = preco - preco * Desconto_Promocional
+    return round(preco, 2)
+
+
+def vender_ingresso(filmes, vendas, promocional):
+    codigo = ler_inteiro("Código do filme: ", 0, 999)
+    filme = buscar_filme(filmes, codigo)
+    if filme is None:
+        print("Filme não encontrado.")
+        return
+
+    sessoes = filme["sessoes"]
+    for i in range(len(sessoes)):
+        print(i + 1, "-", sessoes[i])
+
+    escolha = ler_inteiro("Escolha a sessão: ", 1, len(sessoes))
+    horario = sessoes[escolha - 1]
+    ocupados = filme["ocupados"][horario]
+
+    if len(ocupados) >= CAPACIDADE:
+        print("Sessão lotada.")
+        return
+
+    idade = ler_inteiro("Idade do cliente: ", 0, 130)
+    classificacao = filme["classificacao"]
+    if not validar_idade(idade, classificacao):
+        print(f"Venda bloqueada: filme para maiores de {classificacao} anos")
+        return
+
+    preferencial = input("Cliente preferencial? (S/N): ").strip().upper()
+    while preferencial not in ("S", "N"):
+        preferencial = input("Digite S ou N: ").strip().upper()
+
+    primeiro = 1
+    if preferencial == "N":
+        primeiro = 6
+        print("Os assentos de 1 a 5 são preferenciais.")
+
+    livres = [n for n in range(primeiro, CAPACIDADE + 1) if n not in ocupados]
+    if not livres:
+        print("Só restam assentos preferenciais.")
+        return
+
+    print("Assentos disponíveis:", livres)
+    assento = ler_inteiro("Escolha o assento: ", primeiro, CAPACIDADE)
+    while assento not in livres:
+        assento = ler_inteiro("Assento ocupado. Escolha outro: ", primeiro, CAPACIDADE)
+
+    escolha = ler_inteiro("1 - Inteira ou 2 - Meia: ", 1, 2)
+    if escolha == 1:
+        tipo = "inteira"
+    else:
+        tipo = "meia"
+
+    valor = calcular_preco(tipo, promocional)
+    titulo = filme["titulo"]
+
+    vendas.append({
+        "filme": titulo,
+        "codigo": codigo,
+        "sessao": horario,
+        "assento": assento,
+        "tipo": tipo,
+        "valor_total": valor
+    })
+    ocupados.add(assento)
+
+    print("Comprovante")
+    print("Filme:", titulo)
+    print("Sessão:", horario)
+    print("Assento:", assento)
+    print("Ingresso:", tipo)
+    print(f"Total: R$ {valor:.2f}")
