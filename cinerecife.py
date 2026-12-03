@@ -283,7 +283,10 @@ def calcular_total_bomboniere(produtos, carrinho):
     for codigo in carrinho:
         total += produtos[codigo]["preco"]
 
-    total = aplicar_combo(carrinho, total)
+    itens = set(carrinho)
+    if "pipoca" in itens and "refri" in itens:
+        total = total * 0.90
+
     return round(total, 2)
 
 
@@ -331,19 +334,39 @@ def vender_bomboniere(produtos, vendas_bomboniere):
         print(produtos[codigo]["nome"])
     print(f"Total pago: R$ {total:.2f}")
 
+# Responsável: Guilherme Rodrigues Haver / feito por mim Elton Vinicius De Santana Santos
 
-# Responsável: Arthur Severino Antonio Dos Santos
+def relatorio_bilheteria(vendas):
+    if not vendas:
+        print("Nenhuma venda realizada.")
+        return
 
-def aplicar_combo(carrinho, total):
-    itens = set(carrinho)
-    if "pipoca" in itens and "refri" in itens:
-        return round(float(total * 0.90), 2)
-    return float(total)
+    total_arrecadado = sum(venda['valor_total'] for venda in vendas)
+
+    ingressos_por_filme = {}
+    for venda in vendas:
+        filme = venda['filme']
+        if filme not in ingressos_por_filme:
+            ingressos_por_filme[filme] = 0
+        ingressos_por_filme[filme] += 1
+    print("===== Relatório da Bilheteria =====")
+    print(f"Total de vendas: {len(vendas)}")
+    print(f"Total arrecadado: R$ {total_arrecadado:.2f}")
+    print("Ingressos vendidos por filme:")
+    for filme, quantidade in ingressos_por_filme.items():
+        print(f"  {filme}: {quantidade}")
 
 
-def simular_reajuste(vendas):
-    return list(map(lambda v: round(v["valor_total"] * 1.10, 2), vendas))
+# Responsável: Guilherme Rodrigues Haver
 
+def exibir_produtos(produtos):
+    for codigo, p in produtos.items():
+        print(f"{codigo} - {p['nome']} | R$ {p['preco']:.2f} | Estoque: {p['estoque']}")
+
+
+def calcular_ocupacao(filme, horario):
+    ocupados = filme["ocupados"][horario]
+    return len(ocupados) / CAPACIDADE * 100
 
 # Menu principal, ative as funções quando necessario, depois pode deixar ativado.
 
@@ -374,10 +397,8 @@ while True:
     elif opcao == 6:
         cancelar_venda(filmes, vendas)
         
-
     elif opcao == 7:
-        # relatorio_bilheteria(vendas)
-        pass
+        relatorio_bilheteria(vendas)
 
     elif opcao == 8:
         vender_bomboniere(produtos, vendas_bomboniere)
